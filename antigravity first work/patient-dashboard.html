@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard — CareRank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/patient-dashboard.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="wrap">
+            <a href="index.html" class="logo">
+                <span class="logo-mark">CR</span>
+                CareRank
+            </a>
+            <div class="nav-links">
+                <a href="doctors.html">Find a doctor</a>
+                <a href="#symptoms-form">Report Symptoms</a>
+                <a href="#labs-section">Vouched Labs</a>
+                <a href="#history-section">My Bookings</a>
+            </div>
+            <a href="index.html" class="nav-cta" style="background:var(--clay)">Home</a>
+        </nav>
+    </header>
+
+    <main class="wrap dashboard-container">
+        <!-- Profile Header Bar -->
+        <div class="user-profile-bar">
+            <div class="user-name-title">
+                Welcome back, <span id="patientName" class="display" style="font-weight:700; color:var(--teal-mid);">Patient</span>! 
+                <span style="font-size:0.9rem; font-weight:400; color:var(--ink-soft); margin-left: 10px;" id="modeBadge" class="mono vouched-badge">Detecting Mode...</span>
+            </div>
+            <button class="logout-btn" id="logoutBtn">Sign Out</button>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Left Side: Symptoms Intake Form -->
+            <div class="left-panel">
+                <div class="dashboard-card" id="symptoms-form">
+                    <h2>Report Symptoms</h2>
+                    <p class="subtitle">Tell us what is wrong with you, and we'll log it for your consulting doctor.</p>
+                    
+                    <form id="symptomForm">
+                        <div class="form-group">
+                            <label>Symptom Specialty Category</label>
+                            <div class="pills-grid" id="specialtyPills">
+                                <div class="pill active" data-value="General Health">General Health</div>
+                                <div class="pill" data-value="Pediatrics">Pediatrics</div>
+                                <div class="pill" data-value="Dermatology">Dermatology</div>
+                                <div class="pill" data-value="Mental Health">Mental Health</div>
+                                <div class="pill" data-value="Cardiology">Cardiology</div>
+                            </div>
+                            <input type="hidden" id="symptomSpecialty" value="General Health">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="symptomDetails">Describe what is wrong</label>
+                            <textarea id="symptomDetails" rows="4" placeholder="Describe symptoms, where it hurts, how long, or any specific details..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="symptomDuration">Duration of symptoms</label>
+                            <select id="symptomDuration" required>
+                                <option value="Just started today">Just started today</option>
+                                <option value="1 to 3 days">1 to 3 days</option>
+                                <option value="4 to 7 days">4 to 7 days</option>
+                                <option value="1 to 2 weeks">1 to 2 weeks</option>
+                                <option value="More than 2 weeks">More than 2 weeks</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="symptomSeverity">Pain / Severity Index</label>
+                            <div class="slider-container">
+                                <input type="range" id="symptomSeverity" min="1" max="10" value="5">
+                                <div class="slider-val" id="severityVal">5</div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Log Symptom Profile</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Side: Vouched Laboratories -->
+            <div class="right-panel">
+                <div class="dashboard-card" id="labs-section">
+                    <h2>Vouched Laboratories</h2>
+                    <p class="subtitle">Book verified room times and diagnostic spaces in partner laboratories vouched by CareRank.</p>
+                    
+                    <div class="labs-grid" id="labsGrid">
+                        <!-- Lab items will be dynamically injected here -->
+                        <div style="text-align: center; padding: 20px; color: var(--ink-soft);">Loading vouched laboratories...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History/Log Section -->
+        <div class="dashboard-card" id="history-section" style="margin-top: 40px;">
+            <div class="tabs-nav">
+                <button class="tab-btn active" id="tabSymptomsBtn">Symptom Case Logs</button>
+                <button class="tab-btn" id="tabBookingsBtn">Vouched Lab Bookings</button>
+            </div>
+
+            <div class="tab-content" id="symptomsHistoryContent">
+                <div class="history-list" id="symptomsHistoryList">
+                    <!-- History logs injected here -->
+                    <div style="text-align: center; padding: 20px; color: var(--ink-soft);">No logged symptoms.</div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="bookingsHistoryContent" style="display:none;">
+                <div class="history-list" id="bookingsHistoryList">
+                    <!-- Bookings logs injected here -->
+                    <div style="text-align: center; padding: 20px; color: var(--ink-soft);">No diagnostic room bookings yet.</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Room Booking Modal Overlay -->
+    <div class="booking-overlay" id="bookingOverlay">
+        <div class="booking-modal">
+            <button class="close-modal" id="closeModalBtn">&times;</button>
+            <h3 id="modalLabName" class="display">Book Laboratory Space</h3>
+            <p>Select diagnostic testing rooms or blood draw stations and date/time below.</p>
+            
+            <form id="labBookingForm">
+                <input type="hidden" id="modalLabId">
+                
+                <div class="form-group">
+                    <label for="bookingRoom">Available Vouched Room</label>
+                    <select id="bookingRoom" required>
+                        <!-- Dynamic rooms -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookingDate">Select Date</label>
+                    <input type="date" id="bookingDate" required style="width: 100%; padding: 13px 15px; border: 1.5px solid var(--line); border-radius: 10px;">
+                </div>
+
+                <div class="form-group">
+                    <label for="bookingTime">Preferred Time Slot</label>
+                    <select id="bookingTime" required>
+                        <option value="08:00 AM - 09:00 AM">08:00 AM - 09:00 AM</option>
+                        <option value="09:30 AM - 10:30 AM">09:30 AM - 10:30 AM</option>
+                        <option value="11:00 AM - 12:00 PM">11:00 AM - 12:00 PM</option>
+                        <option value="01:00 PM - 02:00 PM">01:00 PM - 02:00 PM</option>
+                        <option value="02:30 PM - 03:30 PM">02:30 PM - 03:30 PM</option>
+                        <option value="04:00 PM - 05:00 PM">04:00 PM - 05:00 PM</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary">Confirm Vouched Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="logo" style="color:#fff; margin-bottom: 20px;">
+                        <span class="logo-mark" style="background:#fff; color:var(--ink);">CR</span>
+                        CareRank
+                    </a>
+                    <p style="font-size:0.9rem; line-height: 1.6;">Vouched doctor experience tiers, transparent fee matrix, and verified diagnostic laboratory access.</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="doctors.html">Find a doctor</a></li>
+                        <li><a href="auth.html">Authentication</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#symptoms-form">Report symptoms</a></li>
+                        <li><a href="#labs-section">Book diagnostic rooms</a></li>
+                        <li><a href="#history-section">My case logs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Terms of service</a></li>
+                        <li><a href="#">Privacy policy</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: center; font-size: 0.8rem; margin-top: 30px; color: #7FAE9E;">
+                © 2026 CareRank. This is a concept prototype, not a live medical service.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Redirect check if not authenticated
+        const currentUser = JSON.parse(localStorage.getItem('carerank_currentUser'));
+        if (!currentUser || currentUser.role !== 'patient') {
+            alert("Patient authentication required. Redirecting to sign in page.");
+            window.location.href = "auth.html";
+        } else {
+            document.getElementById('patientName').textContent = currentUser.firstName;
+        }
+
+        const API_BASE = window.location.origin.includes('http') ? window.location.origin : 'http://localhost:3000';
+        let isServerActive = false;
+        let fetchedLabs = [];
+
+        // Check health of backend server
+        async function checkBackend() {
+            try {
+                const res = await fetch(API_BASE + '/api/health', { method: 'GET', signal: AbortSignal.timeout(1500) });
+                if (res.ok) {
+                    isServerActive = true;
+                    document.getElementById('modeBadge').textContent = "Active Server Mode";
+                    document.getElementById('modeBadge').style.borderColor = "var(--teal-mid)";
+                    document.getElementById('modeBadge').style.color = "var(--teal-mid)";
+                }
+            } catch (err) {
+                isServerActive = false;
+                document.getElementById('modeBadge').textContent = "Browser Storage Mode";
+                document.getElementById('modeBadge').style.borderColor = "var(--clay)";
+                document.getElementById('modeBadge').style.color = "var(--clay)";
+            }
+        }
+
+        // Onboarding / Init dashboard
+        async function initDashboard() {
+            await checkBackend();
+            await loadLaboratories();
+            await loadSymptomsHistory();
+            await loadBookingsHistory();
+        }
+
+        // --- Specialty pills selector ---
+        const pills = document.querySelectorAll('#specialtyPills .pill');
+        const hiddenSpecialty = document.getElementById('symptomSpecialty');
+        pills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                pills.forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+                hiddenSpecialty.value = pill.getAttribute('data-value');
+            });
+        });
+
+        // --- Severity slider handler ---
+        const slider = document.getElementById('symptomSeverity');
+        const sliderVal = document.getElementById('severityVal');
+        slider.addEventListener('input', () => {
+            sliderVal.textContent = slider.value;
+        });
+
+        // --- Load vouched laboratories ---
+        async function loadLaboratories() {
+            const labsGrid = document.getElementById('labsGrid');
+            if (isServerActive) {
+                try {
+                    const res = await fetch(API_BASE + '/api/labs');
+                    fetchedLabs = await res.ok ? await res.json() : getFallbackLabs();
+                } catch (e) {
+                    fetchedLabs = getFallbackLabs();
+                }
+            } else {
+                fetchedLabs = getFallbackLabs();
+            }
+
+            // Inject lab cards HTML
+            labsGrid.innerHTML = '';
+            fetchedLabs.forEach(lab => {
+                const card = document.createElement('div');
+                card.className = 'lab-card';
+                card.innerHTML = `
+                    <div class="lab-image" style="background-image: url('${lab.image}')"></div>
+                    <div class="lab-info">
+                        <div>
+                            <div class="lab-header">
+                                <span class="vouched-badge">CareRank Vouched</span>
+                                <span class="lab-rating">★ ${lab.rating} <small style="color:var(--ink-soft)">(${lab.reviewsCount})</small></span>
+                            </div>
+                            <div class="lab-name">${lab.name}</div>
+                            <div class="lab-meta">${lab.location}</div>
+                            <div class="lab-services">
+                                ${lab.services.map(s => `<span class="service-tag">${s}</span>`).join('')}
+                            </div>
+                        </div>
+                        <button class="btn-book" onclick="openBookingModal('${lab.id}')">Book Room/Lab</button>
+                    </div>
+                `;
+                labsGrid.appendChild(card);
+            });
+        }
+
+        // Mock vouched labs if server is down
+        function getFallbackLabs() {
+            return [
+                {
+                    id: "lab-1",
+                    name: "CareRank Apex Labs",
+                    location: "12 Joel Ogunnaike St, Ikeja GRA, Lagos",
+                    rating: 4.8,
+                    reviewsCount: 124,
+                    services: ["Complete Blood Count", "MRI Scan", "ECG / EKG", "Urinalysis"],
+                    rooms: [
+                        { name: "MRI Scanner Suite 1", type: "Imaging" },
+                        { name: "Blood Draw Booth A", type: "Phlebotomy" },
+                        { name: "Cardiology Suite", type: "Diagnostics" }
+                    ],
+                    image: "https://images.unsplash.com/photo-1579684389782-64d84b5e905d?auto=format&fit=crop&w=400&q=80"
+                },
+                {
+                    id: "lab-2",
+                    name: "Metro Diagnostics & Imaging",
+                    location: "45 Gana St, Maitama, Abuja",
+                    rating: 4.9,
+                    reviewsCount: 98,
+                    services: ["Ultrasound", "Digital X-Ray", "Hormonal Panel", "Pathology Lab"],
+                    rooms: [
+                        { name: "Ultrasound Room 2B", type: "Imaging" },
+                        { name: "X-Ray Vault 1", type: "Imaging" },
+                        { name: "Phlebotomy Station B", type: "Phlebotomy" }
+                    ],
+                    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=400&q=80"
+                },
+                {
+                    id: "lab-3",
+                    name: "EchoScan Health Centre",
+                    location: "88 Olu Obasanjo Rd, Port Harcourt",
+                    rating: 4.7,
+                    reviewsCount: 76,
+                    services: ["CT Scan", "Mammography", "Biochemistry Analysis"],
+                    rooms: [
+                        { name: "CT Scan Room A", type: "Imaging" },
+                        { name: "Mammography Suite", type: "Specialized" },
+                        { name: "General Checkup Bay", type: "Diagnostics" }
+                    ],
+                    image: "https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=400&q=80"
+                },
+                {
+                    id: "lab-4",
+                    name: "Synlab Vouched Diagnostics",
+                    location: "21 Adeniran Ogunsanya St, Surulere, Lagos",
+                    rating: 4.9,
+                    reviewsCount: 240,
+                    services: ["Genomics & DNA", "Allergy Testing", "Endocrinology Profile", "PCR Test"],
+                    rooms: [
+                        { name: "Genomics Cleanroom", type: "Specialized" },
+                        { name: "Blood draw station C", type: "Phlebotomy" },
+                        { name: "Private Consultation Room", type: "Diagnostics" }
+                    ],
+                    image: "https://images.unsplash.com/photo-1530026405186-ed1ea0ac7a63?auto=format&fit=crop&w=400&q=80"
+                }
+            ];
+        }
+
+        // --- Handle symptom submission ---
+        document.getElementById('symptomForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const specialty = document.getElementById('symptomSpecialty').value;
+            const symptoms = document.getElementById('symptomDetails').value.trim();
+            const duration = document.getElementById('symptomDuration').value;
+            const severity = document.getElementById('symptomSeverity').value;
+
+            if (!symptoms) return;
+
+            const payload = {
+                email: currentUser.email,
+                specialty,
+                symptoms,
+                duration,
+                severity
+            };
+
+            await checkBackend();
+
+            if (isServerActive) {
+                try {
+                    const res = await fetch(API_BASE + '/api/patient/symptoms', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (res.ok) {
+                        alert("Symptom form logged on the server database successfully!");
+                        document.getElementById('symptomForm').reset();
+                        document.getElementById('severityVal').textContent = '5';
+                        loadSymptomsHistory();
+                    } else {
+                        const err = await res.json();
+                        alert(err.error || "Failed to log symptoms.");
+                    }
+                } catch (err) {
+                    alert("Network error. Saving locally instead.");
+                    saveSymptomLocally(payload);
+                }
+            } else {
+                saveSymptomLocally(payload);
+            }
+        });
+
+        function saveSymptomLocally(payload) {
+            const data = localStorage.getItem('carerank_symptoms') || '[]';
+            const symptomsList = JSON.parse(data);
+            symptomsList.push({
+                ...payload,
+                id: 'symp_local_' + Math.random().toString(36).substr(2, 9),
+                status: 'Pending Review',
+                submittedAt: new Date().toISOString()
+            });
+            localStorage.setItem('carerank_symptoms', JSON.stringify(symptomsList));
+            alert("Symptom form logged to Browser Storage successfully!");
+            document.getElementById('symptomForm').reset();
+            document.getElementById('severityVal').textContent = '5';
+            loadSymptomsHistory();
+        }
+
+        async function loadSymptomsHistory() {
+            const symptomsListContainer = document.getElementById('symptomsHistoryList');
+            let symptoms = [];
+
+            await checkBackend();
+
+            if (isServerActive) {
+                try {
+                    const res = await fetch(API_BASE + '/api/patient/symptoms?email=' + encodeURIComponent(currentUser.email));
+                    if (res.ok) symptoms = await res.json();
+                    else symptoms = getLocalSymptoms();
+                } catch (e) {
+                    symptoms = getLocalSymptoms();
+                }
+            } else {
+                symptoms = getLocalSymptoms();
+            }
+
+            if (symptoms.length === 0) {
+                symptomsListContainer.innerHTML = '<div style="text-align: center; padding: 20px; color: var(--ink-soft);">No logged symptoms yet. Submit the form above.</div>';
+                return;
+            }
+
+            symptomsListContainer.innerHTML = '';
+            symptoms.forEach(item => {
+                const date = new Date(item.submittedAt).toLocaleDateString('en-NG', { dateStyle: 'medium' });
+                const time = new Date(item.submittedAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                const card = document.createElement('div');
+                card.className = 'history-item';
+                card.innerHTML = `
+                    <div class="history-info">
+                        <div style="display:flex; align-items:center; gap: 10px;">
+                            <h4>Symptom Profile: ${item.specialty}</h4>
+                            <span class="mono vouched-badge" style="background:var(--clay); color:#fff; font-size:0.6rem; border:none; padding:2px 6px;">Severity ${item.severity}/10</span>
+                        </div>
+                        <p>Logged: ${date} at ${time} · Duration: ${item.duration}</p>
+                        <div class="desc">"${item.symptoms}"</div>
+                    </div>
+                    <span class="status-badge pending">${item.status}</span>
+                `;
+                symptomsListContainer.appendChild(card);
+            });
+        }
+
+        function getLocalSymptoms() {
+            const data = localStorage.getItem('carerank_symptoms') || '[]';
+            return JSON.parse(data)
+                .filter(s => s.email.toLowerCase() === currentUser.email.toLowerCase())
+                .sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
+        }
+
+        // --- Booking Modal Actions ---
+        const overlay = document.getElementById('bookingOverlay');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const roomSelect = document.getElementById('bookingRoom');
+        const labIdInput = document.getElementById('modalLabId');
+        const labNameHeader = document.getElementById('modalLabName');
+
+        window.openBookingModal = function(labId) {
+            const lab = fetchedLabs.find(l => l.id === labId);
+            if (!lab) return;
+
+            labIdInput.value = lab.id;
+            labNameHeader.textContent = "Book " + lab.name;
+
+            // Fill rooms dropdown
+            roomSelect.innerHTML = '';
+            lab.rooms.forEach(room => {
+                const opt = document.createElement('option');
+                opt.value = room.name;
+                opt.textContent = `${room.name} (${room.type})`;
+                roomSelect.appendChild(opt);
+            });
+
+            // Set tomorrow's date as min value for booking
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('bookingDate').min = tomorrow.toISOString().split('T')[0];
+            document.getElementById('bookingDate').value = tomorrow.toISOString().split('T')[0];
+
+            overlay.classList.add('active');
+        }
+
+        closeModalBtn.addEventListener('click', () => {
+            overlay.classList.remove('active');
+        });
+
+        document.getElementById('labBookingForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const labId = labIdInput.value;
+            const lab = fetchedLabs.find(l => l.id === labId);
+            const roomName = roomSelect.value;
+            const bookingDate = document.getElementById('bookingDate').value;
+            const bookingTime = document.getElementById('bookingTime').value;
+
+            if (!lab || !roomName || !bookingDate || !bookingTime) return;
+
+            const payload = {
+                email: currentUser.email,
+                labId: lab.id,
+                labName: lab.name,
+                roomName,
+                bookingDate,
+                bookingTime
+            };
+
+            await checkBackend();
+
+            if (isServerActive) {
+                try {
+                    const res = await fetch(API_BASE + '/api/labs/book', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (res.ok) {
+                        alert("Lab room booking registered successfully!");
+                        overlay.classList.remove('active');
+                        loadBookingsHistory();
+                        // Switch to bookings tab
+                        switchTab('bookings');
+                    } else {
+                        const err = await res.json();
+                        alert(err.error || "Failed to book room.");
+                    }
+                } catch (err) {
+                    alert("Network error. Booking locally instead.");
+                    saveBookingLocally(payload);
+                }
+            } else {
+                saveBookingLocally(payload);
+            }
+        });
+
+        function saveBookingLocally(payload) {
+            const data = localStorage.getItem('carerank_bookings') || '[]';
+            const bookingsList = JSON.parse(data);
+            bookingsList.push({
+                ...payload,
+                id: 'bk_local_' + Math.random().toString(36).substr(2, 9),
+                status: 'Confirmed',
+                bookedAt: new Date().toISOString()
+            });
+            localStorage.setItem('carerank_bookings', JSON.stringify(bookingsList));
+            alert("Lab room booking saved to Browser Storage successfully!");
+            overlay.classList.remove('active');
+            loadBookingsHistory();
+            switchTab('bookings');
+        }
+
+        async function loadBookingsHistory() {
+            const bookingsListContainer = document.getElementById('bookingsHistoryList');
+            let bookings = [];
+
+            await checkBackend();
+
+            if (isServerActive) {
+                try {
+                    const res = await fetch(API_BASE + '/api/labs/bookings?email=' + encodeURIComponent(currentUser.email));
+                    if (res.ok) bookings = await res.json();
+                    else bookings = getLocalBookings();
+                } catch (e) {
+                    bookings = getLocalBookings();
+                }
+            } else {
+                bookings = getLocalBookings();
+            }
+
+            if (bookings.length === 0) {
+                bookingsListContainer.innerHTML = '<div style="text-align: center; padding: 20px; color: var(--ink-soft);">No vouched lab bookings yet. Explore laboratories and click book.</div>';
+                return;
+            }
+
+            bookingsListContainer.innerHTML = '';
+            bookings.forEach(bk => {
+                const dateFmt = new Date(bk.bookingDate).toLocaleDateString('en-NG', { dateStyle: 'long' });
+                const card = document.createElement('div');
+                card.className = 'history-item';
+                card.innerHTML = `
+                    <div class="history-info">
+                        <h4>Vouched Space: ${bk.labName}</h4>
+                        <p>Scheduled: <strong>${dateFmt}</strong> at <strong>${bk.bookingTime}</strong></p>
+                        <div class="desc" style="color:var(--teal-mid); font-weight:600;">Reserved Room: ${bk.roomName}</div>
+                    </div>
+                    <span class="status-badge confirmed">${bk.status}</span>
+                `;
+                bookingsListContainer.appendChild(card);
+            });
+        }
+
+        function getLocalBookings() {
+            const data = localStorage.getItem('carerank_bookings') || '[]';
+            return JSON.parse(data)
+                .filter(b => b.email.toLowerCase() === currentUser.email.toLowerCase())
+                .sort((a, b) => new Date(b.bookedAt) - new Date(a.bookedAt));
+        }
+
+        // --- Tabs controls ---
+        const tabSymptomsBtn = document.getElementById('tabSymptomsBtn');
+        const tabBookingsBtn = document.getElementById('tabBookingsBtn');
+        const symptomsContent = document.getElementById('symptomsHistoryContent');
+        const bookingsContent = document.getElementById('bookingsHistoryContent');
+
+        function switchTab(tab) {
+            if (tab === 'symptoms') {
+                tabSymptomsBtn.classList.add('active');
+                tabBookingsBtn.classList.remove('active');
+                symptomsContent.style.display = 'block';
+                bookingsContent.style.display = 'none';
+            } else {
+                tabSymptomsBtn.classList.remove('active');
+                tabBookingsBtn.classList.add('active');
+                symptomsContent.style.display = 'none';
+                bookingsContent.style.display = 'block';
+            }
+        }
+
+        tabSymptomsBtn.addEventListener('click', () => switchTab('symptoms'));
+        tabBookingsBtn.addEventListener('click', () => switchTab('bookings'));
+
+        // --- Logout handler ---
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('carerank_currentUser');
+            window.location.href = "auth.html";
+        });
+
+        // Initialize dashboard
+        initDashboard();
+    </script>
+</body>
+
+</html>

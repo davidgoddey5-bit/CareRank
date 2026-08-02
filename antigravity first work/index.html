@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareRank — Talk to the right doctor, at the right price</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="wrap">
+            <a href="index.html" class="logo">
+                <span class="logo-mark">CR</span>
+                CareRank
+            </a>
+            <div class="nav-links">
+                <a href="#how">How it works</a>
+                <a href="#tiers">Doctor tiers</a>
+                <a href="#records">Records</a>
+                <a href="#doctors">For doctors</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <a href="auth.html"
+                style="margin-right:18px; font-size:0.92rem; font-weight:500; color:var(--ink-soft);">Sign in</a>
+            <a href="doctors.html" class="nav-cta">Find a doctor</a>
+            <button class="burger" id="burgerBtn"
+                aria-label="Open menu"><span></span><span></span><span></span></button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="wrap hero-grid">
+            <div>
+                <div class="eyebrow">Now onboarding doctors in Lagos, Abuja &amp; PH</div>
+                <h1>Pick a doctor by <em>experience</em>, not by <em>luck</em>.</h1>
+                <p class="lead">CareRank lets you choose who you consult — from a junior doctor for quick advice, to a
+                    senior consultant for a second opinion — and pay a fee that matches. Chat, call, or video, from your
+                    phone.</p>
+                <div class="hero-actions">
+                    <a href="doctors.html" class="btn-primary" style="display:inline-block;">Find a doctor now</a>
+                    <a href="#tiers" class="btn-secondary" style="display:inline-block;">See how pricing works</a>
+                </div>
+                <div class="hero-proof">
+                    <div><strong>5</strong>experience tiers to choose from</div>
+                    <div><strong>₦2k+</strong>consultations start from</div>
+                    <div><strong>MDCN</strong>verified doctors only</div>
+                </div>
+            </div>
+
+            <div class="staircase-mini">
+                <div class="cap"><span>Doctor tier</span><span>Consult fee</span></div>
+                <div class="steps">
+                    <div class="step step1"><span>Junior Doctor</span><small>₦2k–5k</small></div>
+                    <div class="step step2"><span>General Practitioner</span><small>₦5k–15k</small></div>
+                    <div class="step step3"><span>Medical Officer</span><small>₦15k–30k</small></div>
+                    <div class="step step4"><span>Specialist</span><small>₦30k–80k</small></div>
+                    <div class="step step5"><span>Consultant</span><small>₦80k+</small></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="section-tag">The flow</span>
+                <h2>From symptom to prescription in four steps</h2>
+                <p>No queues, no guesswork about who you're paying for. You see the doctor's tier and fee before you
+                    commit.</p>
+            </div>
+            <div class="steps-row">
+                <div class="step-card">
+                    <div class="num">01</div>
+                    <h3>Pick a specialty</h3>
+                    <p>Tell us what's going on — general health, skin, child health, mental health, and more.</p>
+                </div>
+                <div class="step-card">
+                    <div class="num">02</div>
+                    <h3>Compare tiers</h3>
+                    <p>See doctors ranked from junior to consultant, each with a clear fee and rating.</p>
+                </div>
+                <div class="step-card">
+                    <div class="num">03</div>
+                    <h3>Pay &amp; connect</h3>
+                    <p>Pay securely with Paystack or Flutterwave, then chat, call, or video with your doctor.</p>
+                </div>
+                <div class="step-card">
+                    <div class="num">04</div>
+                    <h3>Get your record</h3>
+                    <p>Diagnosis, prescription and notes are saved to your CareRank health timeline.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tiers">
+        <div class="wrap">
+            <div class="tier-section">
+                <div class="section-head">
+                    <span class="section-tag">Doctor tiers</span>
+                    <h2>Every doctor is ranked, so every price makes sense</h2>
+                    <p>Tap a tier to see what it's suited for. Higher tiers mean more years of practice and more complex
+                        cases handled.</p>
+                </div>
+
+                <div class="tier-list" id="tierList">
+
+                    <div class="tier-card tc1"
+                        data-detail="Best for quick questions, medication doubts, or a first check before deciding if you need to see someone more senior.">
+                        <div class="tier-rank">1</div>
+                        <div class="tier-name">Junior Doctor<small>House officer / intern</small></div>
+                        <div class="tier-price">₦2,000 – ₦5,000<small>per consult</small></div>
+                        <div class="tier-toggle">+</div>
+                        <div class="tier-detail">
+                            <div class="tier-detail-inner"></div>
+                        </div>
+                    </div>
+
+                    <div class="tier-card tc2"
+                        data-detail="Suited for everyday illnesses, prescriptions, and ongoing care — your first call for most things.">
+                        <div class="tier-rank">2</div>
+                        <div class="tier-name">General Practitioner<small>Licensed doctor</small></div>
+                        <div class="tier-price">₦5,000 – ₦15,000<small>per consult</small></div>
+                        <div class="tier-toggle">+</div>
+                        <div class="tier-detail">
+                            <div class="tier-detail-inner"></div>
+                        </div>
+                    </div>
+
+                    <div class="tier-card tc3"
+                        data-detail="For patients with a more established condition who want a doctor with deeper hands-on experience.">
+                        <div class="tier-rank">3</div>
+                        <div class="tier-name">Medical Officer<small>Experienced GP</small></div>
+                        <div class="tier-price">₦15,000 – ₦30,000<small>per consult</small></div>
+                        <div class="tier-toggle">+</div>
+                        <div class="tier-detail">
+                            <div class="tier-detail-inner"></div>
+                        </div>
+                    </div>
+
+                    <div class="tier-card tc4"
+                        data-detail="Cardiologists, pediatricians, dermatologists and more — for conditions that need focused expertise.">
+                        <div class="tier-rank">4</div>
+                        <div class="tier-name">Specialist<small>Cardiologist, pediatrician, etc.</small></div>
+                        <div class="tier-price">₦30,000 – ₦80,000<small>per consult</small></div>
+                        <div class="tier-toggle">+</div>
+                        <div class="tier-detail">
+                            <div class="tier-detail-inner"></div>
+                        </div>
+                    </div>
+
+                    <div class="tier-card tc5"
+                        data-detail="Senior specialists for second opinions, complex or long-running cases, and high-stakes decisions.">
+                        <div class="tier-rank">5</div>
+                        <div class="tier-name">Consultant<small>Senior specialist</small></div>
+                        <div class="tier-price">₦80,000+<small>per consult</small></div>
+                        <div class="tier-toggle">+</div>
+                        <div class="tier-detail">
+                            <div class="tier-detail-inner"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="records">
+        <div class="wrap records-grid">
+            <div class="timeline">
+                <div class="timeline-head"><span>Amaka O. — health timeline</span><span>Private</span></div>
+
+                <div class="timeline-item">
+                    <div class="t-dot"></div>
+                    <div class="t-body">
+                        <h4>Malaria — diagnosed &amp; treated</h4>
+                        <p>Dr. Chidinma E. · General Practitioner · Prescription attached</p>
+                    </div>
+                    <div class="t-date">Feb 2026</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="t-dot"></div>
+                    <div class="t-body">
+                        <h4>Blood pressure review</h4>
+                        <p>Dr. Bassey I. · Specialist · Lab results attached</p>
+                    </div>
+                    <div class="t-date">Apr 2026</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="t-dot"></div>
+                    <div class="t-body">
+                        <h4>Follow-up consultation</h4>
+                        <p>Dr. Bassey I. · Specialist · No new prescription</p>
+                    </div>
+                    <div class="t-date">Jun 2026</div>
+                </div>
+            </div>
+
+            <div>
+                <span class="section-tag">Shared medical record</span>
+                <h2>Every doctor sees your history — once you say yes</h2>
+                <p style="color:var(--ink-soft); margin-top:12px; max-width:46ch;">No more repeating your symptoms from
+                    three hospitals ago. Your consultations, prescriptions and lab results live in one encrypted record,
+                    and you control who can open it.</p>
+
+                <ul class="feature-list">
+                    <li>
+                        <div class="feature-icon">01</div>
+                        <div>
+                            <h4>You grant access per visit</h4>
+                            <p>A new doctor can only view your record after you approve it for that consultation.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon">02</div>
+                        <div>
+                            <h4>Encrypted at rest and in transit</h4>
+                            <p>Records are stored in an encrypted database — never shared, sold, or used for ads.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon">03</div>
+                        <div>
+                            <h4>Built for continuity of care</h4>
+                            <p>Doctors see past diagnoses and medication so they don't prescribe something that
+                                conflicts.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="doctors">
+        <div class="wrap">
+            <div class="doctors-cta">
+                <div>
+                    <span class="section-tag">For doctors</span>
+                    <h2>Set your own tier, consult from anywhere, get paid weekly</h2>
+                    <p>Upload your MDCN license, get verified, and start taking consultations that match your level of
+                        practice. You keep the majority of every fee.</p>
+                    <div class="hero-actions">
+                        <a href="auth.html?role=doctor&mode=register" class="btn-primary" style="display:inline-block;">Apply as a doctor</a>
+                        <button class="btn-secondary">See doctor requirements</button>
+                    </div>
+                </div>
+                <div class="payout-example">
+                    <div class="payout-row"><span>Patient pays</span><span class="amt">₦10,000</span></div>
+                    <div class="payout-row"><span>Platform fee (20%)</span><span class="amt">–₦2,000</span></div>
+                    <div class="payout-row"><span>You receive</span><span class="amt">₦8,000</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="wrap">
+            <div class="section-head">
+                <span class="section-tag">Trust &amp; safety</span>
+                <h2>Built around Nigerian medical licensing, not around it</h2>
+            </div>
+            <div class="trust-grid">
+                <div class="trust-card">
+                    <span class="tag">Verification</span>
+                    <h3>Every doctor is MDCN-checked</h3>
+                    <p>We verify each doctor's license with the Medical and Dental Council of Nigeria before they can
+                        accept patients.</p>
+                </div>
+                <div class="trust-card">
+                    <span class="tag">Privacy</span>
+                    <h3>You own your data</h3>
+                    <p>Your medical record belongs to you. You can export it or ask us to delete it at any time.</p>
+                </div>
+                <div class="trust-card">
+                    <span class="tag">Payments</span>
+                    <h3>Secure, local payments</h3>
+                    <p>Pay with Paystack or Flutterwave. Doctors are paid out weekly, straight to their bank account.
+                    </p>
+                </div>
+            </div>
+            <div class="disclaimer">
+                CareRank is not for medical emergencies. If you or someone with you is in a life-threatening situation,
+                please go to the nearest hospital or call emergency services immediately.
+            </div>
+        </div>
+    </section>
+
+    <section id="faq">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="section-tag">Questions</span>
+                <h2>Before you get started</h2>
+            </div>
+            <div id="faqList">
+                <div class="faq-item open">
+                    <button class="faq-q"><span>How is the doctor's tier decided?</span><span
+                            class="ic">+</span></button>
+                    <div class="faq-a">
+                        <p>Tiers are based on verified years of practice and qualifications, checked against MDCN
+                            records at sign-up and reviewed periodically.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q"><span>Can I switch to a higher tier mid-consultation?</span><span
+                            class="ic">+</span></button>
+                    <div class="faq-a">
+                        <p>Yes. If a junior doctor feels your case needs a specialist, they can refer you up a tier —
+                            you only pay the difference.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q"><span>Who can see my medical record?</span><span class="ic">+</span></button>
+                    <div class="faq-a">
+                        <p>Only you, and any doctor you specifically grant access to for a given consultation. Access
+                            can be revoked at any time.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q"><span>What if I need a prescription filled?</span><span
+                            class="ic">+</span></button>
+                    <div class="faq-a">
+                        <p>Your doctor sends an e-prescription straight to your record, which you can show at any
+                            partner pharmacy.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">CareRank</div>
+                    <p>A tiered telemedicine marketplace connecting Nigerian patients to doctors, from house officer to
+                        consultant.</p>
+                </div>
+                <div>
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#how">How it works</a></li>
+                        <li><a href="#tiers">Doctor tiers</a></li>
+                        <li><a href="#records">Medical records</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#doctors">For doctors</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Terms of service</a></li>
+                        <li><a href="#">Privacy policy</a></li>
+                        <li><a href="#">Emergency disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 CareRank. This is a concept prototype, not a live medical service.</span>
+                <span>Lagos · Abuja · Port Harcourt</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tier cards toggle
+        document.querySelectorAll('.tier-card').forEach(function (card) {
+            var detailInner = card.querySelector('.tier-detail-inner');
+            detailInner.textContent = card.getAttribute('data-detail');
+            card.addEventListener('click', function () {
+                var wasActive = card.classList.contains('active');
+                document.querySelectorAll('.tier-card').forEach(function (c) { c.classList.remove('active'); });
+                if (!wasActive) { card.classList.add('active'); }
+            });
+        });
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-item').forEach(function (item) {
+            item.querySelector('.faq-q').addEventListener('click', function () {
+                var wasOpen = item.classList.contains('open');
+                document.querySelectorAll('.faq-item').forEach(function (i) { i.classList.remove('open'); });
+                if (!wasOpen) { item.classList.add('open'); }
+            });
+        });
+
+        // Mobile menu (simple toggle of nav-links visibility)
+        var burger = document.getElementById('burgerBtn');
+        var navLinks = document.querySelector('.nav-links');
+        burger.addEventListener('click', function () {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '76px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.background = 'var(--paper)';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.padding = '20px 28px';
+                navLinks.style.borderBottom = '1px solid var(--line)';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

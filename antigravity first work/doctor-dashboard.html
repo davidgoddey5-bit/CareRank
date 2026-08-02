@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Onboarding — CareRank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/doctor-dashboard.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="wrap">
+            <a href="index.html" class="logo">
+                <span class="logo-mark">CR</span>
+                CareRank
+            </a>
+            <div class="nav-links">
+                <a href="#profile-section">Practice Profile</a>
+                <a href="#documents-section">Credential Uploads</a>
+                <a href="doctors.html">View Doctor Directory</a>
+            </div>
+            <a href="index.html" class="nav-cta" style="background:var(--clay)">Home</a>
+        </nav>
+    </header>
+
+    <main class="wrap dashboard-container">
+        <!-- Profile Header Bar -->
+        <div class="user-profile-bar">
+            <div class="user-name-title">
+                Welcome, <span id="doctorName" class="display" style="font-weight:700; color:var(--teal-mid);">Doctor</span>!
+                <span style="font-size:0.9rem; font-weight:400; color:var(--ink-soft); margin-left: 10px;" id="modeBadge" class="mono vouched-badge">Detecting Mode...</span>
+            </div>
+            <button class="logout-btn" id="logoutBtn">Sign Out</button>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Left Side: Progress & Accomplishment Checklist -->
+            <div class="left-panel progress-section">
+                <!-- Status Banner -->
+                <div class="status-banner incomplete" id="statusBanner">
+                    <div class="status-indicator"></div>
+                    <div>
+                        <div class="status-title" id="statusTitle">Incomplete Profile</div>
+                        <div class="status-desc" id="statusDesc">Please fill out your details and upload required documents.</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="progress-header">
+                        <h3 style="font-size: 1.1rem; color: var(--ink);">Profile Onboarding</h3>
+                        <span class="progress-pct" id="progressPct">0%</span>
+                    </div>
+                    
+                    <div class="progress-track">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+
+                    <div class="checklist-list">
+                        <!-- Step 1: Profile text inputs -->
+                        <div class="checklist-item" id="chk-details">
+                            <div class="check-circle">✓</div>
+                            <div class="checklist-text">Fill in general practice details</div>
+                        </div>
+                        <!-- Step 2: License number -->
+                        <div class="checklist-item" id="chk-license-no">
+                            <div class="check-circle">✓</div>
+                            <div class="checklist-text">Provide MDCN License code</div>
+                        </div>
+                        <!-- Step 3: Upload License -->
+                        <div class="checklist-item" id="chk-license-file">
+                            <div class="check-circle">✓</div>
+                            <div class="checklist-text">Upload physical MDCN License (PDF/Image)</div>
+                        </div>
+                        <!-- Step 4: Upload Certificate -->
+                        <div class="checklist-item" id="chk-cert-file">
+                            <div class="check-circle">✓</div>
+                            <div class="checklist-text">Upload Medical Degree Certificate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Forms & File Upload Zones -->
+            <div class="right-panel">
+                <!-- Practice Profile Card -->
+                <div class="dashboard-card" id="profile-section">
+                    <h2>Professional Profile</h2>
+                    <p class="subtitle">Complete your practice settings and verify credentials to start listing on CareRank.</p>
+                    
+                    <form id="profileForm">
+                        <div class="form-section-title">General Credentials</div>
+                        
+                        <div class="form-group">
+                            <label for="docLicenseNo">MDCN License Registration Code</label>
+                            <input type="text" id="docLicenseNo" placeholder="e.g. MDCN/L/12345" required>
+                        </div>
+
+                        <div class="form-section-title">Education & Details</div>
+
+                        <div class="form-group">
+                            <label for="docSchool">Graduating Medical School / Institution</label>
+                            <input type="text" id="docSchool" placeholder="e.g. College of Medicine, University of Lagos" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="docGradYear">Year of Graduation (MD/MBBS)</label>
+                            <input type="number" id="docGradYear" min="1950" max="2026" placeholder="e.g. 2015" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="docAddress">Primary Consulting Clinic Address</label>
+                            <input type="text" id="docAddress" placeholder="e.g. Room 402, Premier Medical Center, Victoria Island, Lagos" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="docBio">Short Bio / Specialty Focus</label>
+                            <textarea id="docBio" rows="3" placeholder="Briefly describe your years of experience, specific sub-specialties, or clinic focus..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary" style="background: var(--teal-mid); box-shadow: 0 8px 20px rgba(31, 111, 92, 0.2);">Save Profile Details</button>
+                    </form>
+                </div>
+
+                <!-- Credential Documents Upload Card -->
+                <div class="dashboard-card" id="documents-section">
+                    <h2>Verify Your Qualifications</h2>
+                    <p class="subtitle">Upload high-resolution scans of your physical certificates. They will be reviewed by our board administrators.</p>
+                    
+                    <div class="upload-grid">
+                        <!-- MDCN License zone -->
+                        <div>
+                            <label style="display:block; font-size:0.82rem; font-weight:600; margin-bottom: 8px; color: var(--ink);">MDCN LICENSE DOCUMENT</label>
+                            <div class="upload-zone" id="licenseUploadZone">
+                                <div class="upload-icon">📄</div>
+                                <p>Drag & Drop License</p>
+                                <span>or click to browse</span>
+                                <input type="file" id="licenseFileInput" class="file-input" accept="image/*,application/pdf">
+                            </div>
+                            <!-- Success Upload view -->
+                            <div class="file-uploaded-status" id="licenseFileStatus">
+                                <div class="file-info">
+                                    <span class="check-icon">✓</span>
+                                    <span id="licenseFileName" style="text-overflow: ellipsis; white-space: nowrap; overflow: hidden; max-width: 140px;">license.pdf</span>
+                                </div>
+                                <button type="button" class="btn-remove-file" id="removeLicenseBtn">Remove</button>
+                            </div>
+                        </div>
+
+                        <!-- Medical Degree Zone -->
+                        <div>
+                            <label style="display:block; font-size:0.82rem; font-weight:600; margin-bottom: 8px; color: var(--ink);">SCHOOL / DEGREE CERTIFICATE</label>
+                            <div class="upload-zone" id="certUploadZone">
+                                <div class="upload-icon">🎓</div>
+                                <p>Drag & Drop Certificate</p>
+                                <span>or click to browse</span>
+                                <input type="file" id="certFileInput" class="file-input" accept="image/*,application/pdf">
+                            </div>
+                            <!-- Success Upload view -->
+                            <div class="file-uploaded-status" id="certFileStatus">
+                                <div class="file-info">
+                                    <span class="check-icon">✓</span>
+                                    <span id="certFileName" style="text-overflow: ellipsis; white-space: nowrap; overflow: hidden; max-width: 140px;">degree.pdf</span>
+                                </div>
+                                <button type="button" class="btn-remove-file" id="removeCertBtn">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="logo" style="color:#fff; margin-bottom: 20px;">
+                        <span class="logo-mark" style="background:#fff; color:var(--ink);">CR</span>
+                        CareRank
+                    </a>
+                    <p style="font-size:0.9rem; line-height: 1.6;">Vouched doctor experience tiers, transparent fee matrix, and verified diagnostic laboratory access.</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="doctors.html">Find a doctor</a></li>
+                        <li><a href="auth.html">Authentication</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>For Doctors</h4>
+                    <ul>
+                        <li><a href="#profile-section">Onboarding form</a></li>
+                        <li><a href="#documents-section">Upload certificates</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Terms of service</a></li>
+                        <li><a href="#">Privacy policy</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: center; font-size: 0.8rem; margin-top: 30px; color: #7FAE9E;">
+                © 2026 CareRank. This is a concept prototype, not a live medical service.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Check doctor auth
+        const currentUser = JSON.parse(localStorage.getItem('carerank_currentUser'));
+        if (!currentUser || currentUser.role !== 'doctor') {
+            alert("Doctor authentication required. Redirecting to sign in page.");
+            window.location.href = "auth.html";
+        } else {
+            document.getElementById('doctorName').textContent = "Dr. " + currentUser.lastName;
+        }
+
+        const API_BASE = window.location.origin.includes('http') ? window.location.origin : 'http://localhost:3000';
+        let isServerActive = false;
+        
+        // Doctor status variables
+        let doctorProfile = {
+            email: currentUser.email,
+            licenseNumber: '',
+            bio: '',
+            medicalSchool: '',
+            graduationYear: '',
+            clinicAddress: '',
+            licenseFileUploaded: false,
+            licenseFileName: '',
+            certificateFileUploaded: false,
+            certificateFileName: '',
+            isVerified: false,
+            completionPercentage: 0
+        };
+
+        // Check health of backend server
+        async function checkBackend() {
+            try {
+                const res = await fetch(API_BASE + '/api/health', { method: 'GET', signal: AbortSignal.timeout(1500) });
+                if (res.ok) {
+                    isServerActive = true;
+                    document.getElementById('modeBadge').textContent = "Active Server Mode";
+                    document.getElementById('modeBadge').style.borderColor = "var(--teal-mid)";
+                    document.getElementById('modeBadge').style.color = "var(--teal-mid)";
+                }
+            } catch (err) {
+                isServerActive = false;
+                document.getElementById('modeBadge').textContent = "Browser Storage Mode";
+                document.getElementById('modeBadge').style.borderColor = "var(--clay)";
+                document.getElementById('modeBadge').style.color = "var(--clay)";
+            }
+        }
+
+        // Initialize doctor dashboard
+        async function initDashboard() {
+            await checkBackend();
+            await fetchDoctorProfile();
+            updateUI();
+        }
+
+        // Fetch profile
+        async function fetchDoctorProfile() {
+            if (isServerActive) {
+                try {
+                    const res = await fetch(API_BASE + '/api/doctor/profile?email=' + encodeURIComponent(currentUser.email));
+                    if (res.ok) {
+                        doctorProfile = await res.json();
+                        return;
+                    }
+                } catch (e) {
+                    console.warn("Could not fetch profile from server. Fetching from local storage.");
+                }
+            }
+            // Fetch locally
+            const profiles = JSON.parse(localStorage.getItem('carerank_doctor_profiles') || '[]');
+            const localProf = profiles.find(p => p.email.toLowerCase() === currentUser.email.toLowerCase());
+            if (localProf) {
+                doctorProfile = localProf;
+            }
+        }
+
+        // Persist profile onboard updates
+        async function saveDoctorProfile(licenseFilePayload = null, certFilePayload = null) {
+            const payload = {
+                email: doctorProfile.email,
+                licenseNumber: document.getElementById('docLicenseNo').value.trim(),
+                medicalSchool: document.getElementById('docSchool').value.trim(),
+                graduationYear: document.getElementById('docGradYear').value,
+                clinicAddress: document.getElementById('docAddress').value.trim(),
+                bio: document.getElementById('docBio').value.trim()
+            };
+
+            if (licenseFilePayload) payload.licenseFile = licenseFilePayload;
+            if (certFilePayload) payload.certificateFile = certFilePayload;
+
+            await checkBackend();
+
+            if (isServerActive) {
+                try {
+                    const res = await fetch(API_BASE + '/api/doctor/onboard', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        doctorProfile = data.profile;
+                    }
+                } catch (err) {
+                    console.warn("Could not save to server. Saving locally.");
+                    saveLocally(payload, licenseFilePayload, certFilePayload);
+                }
+            } else {
+                saveLocally(payload, licenseFilePayload, certFilePayload);
+            }
+
+            updateUI();
+        }
+
+        function saveLocally(payload, licenseFile, certFile) {
+            const profiles = JSON.parse(localStorage.getItem('carerank_doctor_profiles') || '[]');
+            let index = profiles.findIndex(p => p.email.toLowerCase() === doctorProfile.email.toLowerCase());
+            if (index === -1) {
+                index = profiles.length;
+                profiles.push({ email: doctorProfile.email });
+            }
+
+            // Sync forms text values
+            profiles[index].licenseNumber = payload.licenseNumber;
+            profiles[index].medicalSchool = payload.medicalSchool;
+            profiles[index].graduationYear = payload.graduationYear;
+            profiles[index].clinicAddress = payload.clinicAddress;
+            profiles[index].bio = payload.bio;
+
+            // Sync file uploads meta
+            if (licenseFile) {
+                profiles[index].licenseFileUploaded = true;
+                profiles[index].licenseFileName = licenseFile.name;
+            } else if (licenseFile === false) {
+                profiles[index].licenseFileUploaded = false;
+                profiles[index].licenseFileName = '';
+            }
+
+            if (certFile) {
+                profiles[index].certificateFileUploaded = true;
+                profiles[index].certificateFileName = certFile.name;
+            } else if (certFile === false) {
+                profiles[index].certificateFileUploaded = false;
+                profiles[index].certificateFileName = '';
+            }
+
+            // Compute percentage
+            let pct = 0;
+            const basicFilled = (profiles[index].bio && profiles[index].medicalSchool && profiles[index].graduationYear && profiles[index].clinicAddress);
+            if (basicFilled) pct += 25;
+            if (profiles[index].licenseNumber) pct += 25;
+            if (profiles[index].licenseFileUploaded) pct += 25;
+            if (profiles[index].certificateFileUploaded) pct += 25;
+
+            profiles[index].completionPercentage = pct;
+            profiles[index].isVerified = (pct === 100);
+
+            localStorage.setItem('carerank_doctor_profiles', JSON.stringify(profiles));
+            doctorProfile = profiles[index];
+        }
+
+        // Update UI components
+        function updateUI() {
+            // Fill forms text inputs
+            document.getElementById('docLicenseNo').value = doctorProfile.licenseNumber || '';
+            document.getElementById('docSchool').value = doctorProfile.medicalSchool || '';
+            document.getElementById('docGradYear').value = doctorProfile.graduationYear || '';
+            document.getElementById('docAddress').value = doctorProfile.clinicAddress || '';
+            document.getElementById('docBio').value = doctorProfile.bio || '';
+
+            // Update Progress Percentage text & progress bar width
+            const pct = doctorProfile.completionPercentage || 0;
+            document.getElementById('progressPct').textContent = pct + "%";
+            document.getElementById('progressBar').style.width = pct + "%";
+
+            // Update checklist items styles
+            // Check Step 1: General profile fields completed
+            const detailsDone = (doctorProfile.bio && doctorProfile.medicalSchool && doctorProfile.graduationYear && doctorProfile.clinicAddress);
+            document.getElementById('chk-details').classList.toggle('completed', !!detailsDone);
+
+            // Check Step 2: License Code provided
+            document.getElementById('chk-license-no').classList.toggle('completed', !!doctorProfile.licenseNumber);
+
+            // Check Step 3: License file uploaded
+            document.getElementById('chk-license-file').classList.toggle('completed', !!doctorProfile.licenseFileUploaded);
+
+            // Check Step 4: Certificate file uploaded
+            document.getElementById('chk-cert-file').classList.toggle('completed', !!doctorProfile.certificateFileUploaded);
+
+            // Update License zone vs File status views
+            if (doctorProfile.licenseFileUploaded) {
+                document.getElementById('licenseUploadZone').style.display = 'none';
+                document.getElementById('licenseFileStatus').classList.add('active');
+                document.getElementById('licenseFileName').textContent = doctorProfile.licenseFileName || 'license_scan.pdf';
+            } else {
+                document.getElementById('licenseUploadZone').style.display = 'block';
+                document.getElementById('licenseFileStatus').classList.remove('active');
+            }
+
+            // Update Cert zone vs File status views
+            if (doctorProfile.certificateFileUploaded) {
+                document.getElementById('certUploadZone').style.display = 'none';
+                document.getElementById('certFileStatus').classList.add('active');
+                document.getElementById('certFileName').textContent = doctorProfile.certificateFileName || 'degree_cert.pdf';
+            } else {
+                document.getElementById('certUploadZone').style.display = 'block';
+                document.getElementById('certFileStatus').classList.remove('active');
+            }
+
+            // Update status banner class & text
+            const statusBanner = document.getElementById('statusBanner');
+            const statusTitle = document.getElementById('statusTitle');
+            const statusDesc = document.getElementById('statusDesc');
+
+            statusBanner.className = 'status-banner'; // clear
+
+            if (pct < 100) {
+                statusBanner.classList.add('incomplete');
+                statusTitle.textContent = "Incomplete Profile";
+                statusDesc.textContent = "Please fill in your details and upload certificates to hit 100% Onboarding.";
+            } else if (pct === 100 && !doctorProfile.isVerified) {
+                statusBanner.classList.add('pending-verify');
+                statusTitle.textContent = "Pending Verification";
+                statusDesc.textContent = "Your license and credentials are being reviewed by CareRank admin board.";
+            } else {
+                statusBanner.classList.add('verified');
+                statusTitle.textContent = "Verified CareRank Doctor";
+                statusDesc.textContent = "Your profile is fully active! You are listed in the consultant search tiers.";
+            }
+        }
+
+        // Form Submit handler
+        document.getElementById('profileForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            await saveDoctorProfile();
+            alert("General credentials and profile details saved successfully!");
+        });
+
+        // --- License file handlers ---
+        const licenseZone = document.getElementById('licenseUploadZone');
+        const licenseInput = document.getElementById('licenseFileInput');
+
+        licenseZone.addEventListener('click', () => licenseInput.click());
+
+        licenseZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            licenseZone.classList.add('dragover');
+        });
+        licenseZone.addEventListener('dragleave', () => {
+            licenseZone.classList.remove('dragover');
+        });
+        licenseZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            licenseZone.classList.remove('dragover');
+            if (e.dataTransfer.files.length > 0) {
+                handleLicenseFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        licenseInput.addEventListener('change', () => {
+            if (licenseInput.files.length > 0) {
+                handleLicenseFile(licenseInput.files[0]);
+            }
+        });
+
+        function handleLicenseFile(file) {
+            // Read file info
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = async function() {
+                const base64Content = reader.result;
+                const filePayload = {
+                    name: file.name,
+                    size: file.size,
+                    type: file.type,
+                    data: base64Content
+                };
+                await saveDoctorProfile(filePayload, null);
+            };
+        }
+
+        document.getElementById('removeLicenseBtn').addEventListener('click', async () => {
+            if (confirm("Remove license document?")) {
+                await checkBackend();
+                if (isServerActive) {
+                    // Update server with null licenseFile
+                    try {
+                        const res = await fetch(API_BASE + '/api/doctor/onboard', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ email: doctorProfile.email, licenseFile: null })
+                        });
+                        if (res.ok) {
+                            const data = await res.json();
+                            doctorProfile = data.profile;
+                        }
+                    } catch (e) {
+                        console.error(e);
+                    }
+                }
+                // Also update local storage values
+                const profiles = JSON.parse(localStorage.getItem('carerank_doctor_profiles') || '[]');
+                const idx = profiles.findIndex(p => p.email.toLowerCase() === doctorProfile.email.toLowerCase());
+                if (idx !== -1) {
+                    profiles[idx].licenseFileUploaded = false;
+                    profiles[idx].licenseFileName = '';
+                    profiles[idx].completionPercentage -= 25;
+                    profiles[idx].isVerified = false;
+                    localStorage.setItem('carerank_doctor_profiles', JSON.stringify(profiles));
+                    doctorProfile = profiles[idx];
+                }
+                updateUI();
+            }
+        });
+
+        // --- Cert file handlers ---
+        const certZone = document.getElementById('certUploadZone');
+        const certInput = document.getElementById('certFileInput');
+
+        certZone.addEventListener('click', () => certInput.click());
+
+        certZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            certZone.classList.add('dragover');
+        });
+        certZone.addEventListener('dragleave', () => {
+            certZone.classList.remove('dragover');
+        });
+        certZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            certZone.classList.remove('dragover');
+            if (e.dataTransfer.files.length > 0) {
+                handleCertFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        certInput.addEventListener('change', () => {
+            if (certInput.files.length > 0) {
+                handleCertFile(certInput.files[0]);
+            }
+        });
+
+        function handleCertFile(file) {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = async function() {
+                const base64Content = reader.result;
+                const filePayload = {
+                    name: file.name,
+                    size: file.size,
+                    type: file.type,
+                    data: base64Content
+                };
+                await saveDoctorProfile(null, filePayload);
+            };
+        }
+
+        document.getElementById('removeCertBtn').addEventListener('click', async () => {
+            if (confirm("Remove school certificate document?")) {
+                await checkBackend();
+                if (isServerActive) {
+                    try {
+                        const res = await fetch(API_BASE + '/api/doctor/onboard', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ email: doctorProfile.email, certificateFile: null })
+                        });
+                        if (res.ok) {
+                            const data = await res.json();
+                            doctorProfile = data.profile;
+                        }
+                    } catch (e) {
+                        console.error(e);
+                    }
+                }
+                const profiles = JSON.parse(localStorage.getItem('carerank_doctor_profiles') || '[]');
+                const idx = profiles.findIndex(p => p.email.toLowerCase() === doctorProfile.email.toLowerCase());
+                if (idx !== -1) {
+                    profiles[idx].certificateFileUploaded = false;
+                    profiles[idx].certificateFileName = '';
+                    profiles[idx].completionPercentage -= 25;
+                    profiles[idx].isVerified = false;
+                    localStorage.setItem('carerank_doctor_profiles', JSON.stringify(profiles));
+                    doctorProfile = profiles[idx];
+                }
+                updateUI();
+            }
+        });
+
+        // --- Logout handler ---
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('carerank_currentUser');
+            window.location.href = "auth.html";
+        });
+
+        // Initialize dashboard
+        initDashboard();
+    </script>
+</body>
+
+</html>

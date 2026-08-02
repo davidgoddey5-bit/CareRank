@@ -1,0 +1,17 @@
+{
+  "name": "carerank",
+  "version": "1.0.0",
+  "description": "CareRank concept prototype with Express backend",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

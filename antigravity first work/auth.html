@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in or register — CareRank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #123832;
+            --ink-soft: #3c5c55;
+            --bg: #EFF3EC;
+            --paper: #FBFAF6;
+            --marigold: #E8A33D;
+            --marigold-deep: #C6841F;
+            --clay: #B33D26;
+            --teal-mid: #1F6F5C;
+            --line: #d7ddd2;
+            --shadow: 0 12px 30px rgba(18, 56, 50, 0.10);
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: "Work Sans", sans-serif;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+
+        img,
+        svg {
+            display: block;
+            max-width: 100%;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: "Fraunces", serif;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+        }
+
+        .mono {
+            font-family: "IBM Plex Mono", monospace;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ::selection {
+            background: var(--marigold);
+            color: var(--ink);
+        }
+
+        :focus-visible {
+            outline: 2.5px solid var(--teal-mid);
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.001ms !important;
+                transition-duration: 0.001ms !important;
+            }
+        }
+
+        .top-logo {
+            position: absolute;
+            top: 28px;
+            left: 32px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-family: "Fraunces", serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            z-index: 5;
+        }
+
+        .top-logo .logo-mark {
+            width: 28px;
+            height: 28px;
+            display: grid;
+            place-items: center;
+            background: var(--ink);
+            color: var(--bg);
+            border-radius: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .auth-shell {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        /* ---- Left panel: brand / story ---- */
+        .panel-brand {
+            background: var(--ink);
+            color: #fff;
+            padding: 110px 64px 64px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .panel-brand::before {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(232, 163, 61, 0.16), transparent 70%);
+            top: -140px;
+            right: -140px;
+        }
+
+        .brand-top .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 0.74rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--marigold);
+            background: rgba(255, 255, 255, 0.08);
+            padding: 7px 13px;
+            border-radius: 999px;
+            margin-bottom: 26px;
+        }
+
+        .brand-top .eyebrow::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--clay);
+        }
+
+        .brand-top h1 {
+            color: #fff;
+            font-size: clamp(1.8rem, 2.6vw, 2.5rem);
+            line-height: 1.15;
+            max-width: 14ch;
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .brand-top p {
+            color: #c9d6d0;
+            font-size: 1rem;
+            max-width: 36ch;
+            position: relative;
+        }
+
+        .mini-staircase {
+            display: flex;
+            align-items: flex-end;
+            gap: 7px;
+            height: 120px;
+            margin: 44px 0;
+            position: relative;
+        }
+
+        .mini-staircase .bar {
+            flex: 1;
+            border-radius: 6px 6px 0 0;
+        }
+
+        .mb1 {
+            height: 28%;
+            background: #7FAE9E;
+        }
+
+        .mb2 {
+            height: 44%;
+            background: #4C8E7B;
+        }
+
+        .mb3 {
+            height: 60%;
+            background: var(--teal-mid);
+        }
+
+        .mb4 {
+            height: 78%;
+            background: var(--marigold);
+        }
+
+        .mb5 {
+            height: 100%;
+            background: #63C7AD;
+        }
+
+        .brand-quote {
+            position: relative;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 24px;
+            font-size: 0.92rem;
+            color: #dbe6e1;
+        }
+
+        .brand-quote strong {
+            display: block;
+            font-family: "Fraunces", serif;
+            font-weight: 600;
+            color: #fff;
+            margin-top: 10px;
+            font-size: 0.86rem;
+        }
+
+        /* ---- Right panel: form ---- */
+        .panel-form {
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 40px;
+        }
+
+        .form-card {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .role-toggle {
+            display: flex;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 5px;
+            margin-bottom: 28px;
+        }
+
+        .role-toggle button {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 10px 0;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--ink-soft);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .role-toggle button.active {
+            background: var(--ink);
+            color: #fff;
+        }
+
+        .mode-tabs {
+            display: flex;
+            gap: 26px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .mode-tabs button {
+            background: none;
+            border: none;
+            padding: 0 0 14px;
+            font-family: "Fraunces", serif;
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: #9fb0a9;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .mode-tabs button.active {
+            color: var(--ink);
+        }
+
+        .mode-tabs button.active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 2px;
+            background: var(--clay);
+        }
+
+        .form-sub {
+            color: var(--ink-soft);
+            font-size: 0.92rem;
+            margin: 14px 0 26px;
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1.5px solid var(--line);
+            border-radius: 10px;
+            background: var(--paper);
+            font-family: "Work Sans", sans-serif;
+            font-size: 0.94rem;
+            color: var(--ink);
+            transition: border-color 0.15s ease;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: var(--teal-mid);
+            outline: none;
+        }
+
+        .field-error {
+            display: none;
+            font-size: 0.78rem;
+            color: var(--clay);
+            margin-top: 5px;
+        }
+
+        .field.error input {
+            border-color: var(--clay);
+        }
+
+        .field.error .field-error {
+            display: block;
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            margin: 4px 0 22px;
+        }
+
+        .form-meta label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--ink-soft);
+            cursor: pointer;
+        }
+
+        .form-meta input[type="checkbox"] {
+            accent-color: var(--teal-mid);
+            width: 15px;
+            height: 15px;
+        }
+
+        .form-meta a {
+            color: var(--teal-mid);
+            font-weight: 600;
+        }
+
+        .form-meta a:hover {
+            text-decoration: underline;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--clay);
+            color: #fff;
+            border: none;
+            padding: 15px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.98rem;
+            cursor: pointer;
+            box-shadow: 0 10px 22px rgba(179, 61, 38, 0.25);
+            transition: transform 0.15s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 26px 0;
+            color: var(--ink-soft);
+            font-size: 0.8rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--line);
+        }
+
+        .switch-line {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--ink-soft);
+        }
+
+        .switch-line button {
+            background: none;
+            border: none;
+            color: var(--teal-mid);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .switch-line button:hover {
+            text-decoration: underline;
+        }
+
+        .success-box {
+            display: none;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .success-box.show {
+            display: block;
+        }
+
+        .success-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(31, 111, 92, 0.12);
+            color: var(--teal-mid);
+            display: grid;
+            place-items: center;
+            margin: 0 auto 18px;
+            font-size: 1.4rem;
+        }
+
+        .success-box h2 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .success-box p {
+            color: var(--ink-soft);
+            font-size: 0.92rem;
+            margin-bottom: 22px;
+        }
+
+        @media (max-width: 900px) {
+            .auth-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .panel-brand {
+                display: none;
+            }
+
+            .panel-form {
+                padding: 100px 24px 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="index.html" class="top-logo">
+        <span class="logo-mark">CR</span>
+        CareRank
+    </a>
+
+    <div class="auth-shell">
+
+        <div class="panel-brand">
+            <div class="brand-top">
+                <span class="eyebrow">Patients &amp; doctors welcome</span>
+                <h1>One account. Every tier of care.</h1>
+                <p>Sign in to book your next consultation, check your health timeline, or manage your practice as a
+                    doctor.</p>
+            </div>
+
+            <div class="mini-staircase">
+                <div class="bar mb1"></div>
+                <div class="bar mb2"></div>
+                <div class="bar mb3"></div>
+                <div class="bar mb4"></div>
+                <div class="bar mb5"></div>
+            </div>
+
+            <div class="brand-quote">
+                "I didn't have to explain my blood pressure history all over again — my consultant just opened my file."
+                <strong>— Amaka O., patient in Lagos</strong>
+            </div>
+        </div>
+
+        <div class="panel-form">
+            <div class="form-card">
+
+                <div class="role-toggle" id="roleToggle">
+                    <button type="button" class="active" data-role="patient">I'm a patient</button>
+                    <button type="button" data-role="doctor">I'm a doctor</button>
+                </div>
+
+                <div id="authForms">
+                    <div class="mode-tabs" id="modeTabs">
+                        <button type="button" class="active" data-mode="signin">Sign in</button>
+                        <button type="button" data-mode="register">Register</button>
+                    </div>
+                    <p class="form-sub" id="formSub">Welcome back — sign in to continue to your account.</p>
+
+                    <form id="signinForm" novalidate>
+                        <div class="field" id="f-signin-email">
+                            <label for="signinEmail">Email address</label>
+                            <input type="email" id="signinEmail" placeholder="you@example.com" required>
+                            <div class="field-error">Enter a valid email address.</div>
+                        </div>
+                        <div class="field" id="f-signin-password">
+                            <label for="signinPassword">Password</label>
+                            <input type="password" id="signinPassword" placeholder="••••••••" required>
+                            <div class="field-error">Password is required.</div>
+                        </div>
+                        <div class="form-meta">
+                            <label><input type="checkbox"> Remember me</label>
+                            <a href="#" id="forgotLink">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="submit-btn">Sign in</button>
+                    </form>
+
+                    <form id="registerForm" novalidate style="display:none;">
+                        <div class="row-2">
+                            <div class="field" id="f-reg-first">
+                                <label for="regFirst">First name</label>
+                                <input type="text" id="regFirst" placeholder="Amaka" required>
+                                <div class="field-error">Required.</div>
+                            </div>
+                            <div class="field" id="f-reg-last">
+                                <label for="regLast">Last name</label>
+                                <input type="text" id="regLast" placeholder="Okafor" required>
+                                <div class="field-error">Required.</div>
+                            </div>
+                        </div>
+
+                        <div class="field" id="f-reg-email">
+                            <label for="regEmail">Email address</label>
+                            <input type="email" id="regEmail" placeholder="you@example.com" required>
+                            <div class="field-error">Enter a valid email address.</div>
+                        </div>
+
+                        <div class="field" id="f-reg-phone">
+                            <label for="regPhone">Phone number</label>
+                            <input type="tel" id="regPhone" placeholder="080X XXX XXXX" required>
+                            <div class="field-error">Enter a valid phone number.</div>
+                        </div>
+
+                        <div class="field" id="f-reg-license" style="display:none;">
+                            <label for="regLicense">MDCN license number</label>
+                            <input type="text" id="regLicense" placeholder="MDCN/XXXXX">
+                            <div class="field-error">License number is required for doctors.</div>
+                        </div>
+
+                        <div class="row-2">
+                            <div class="field" id="f-reg-password">
+                                <label for="regPassword">Password</label>
+                                <input type="password" id="regPassword" placeholder="At least 8 characters" required>
+                                <div class="field-error">Minimum 8 characters.</div>
+                            </div>
+                            <div class="field" id="f-reg-confirm">
+                                <label for="regConfirm">Confirm password</label>
+                                <input type="password" id="regConfirm" placeholder="Repeat password" required>
+                                <div class="field-error">Passwords don't match.</div>
+                            </div>
+                        </div>
+
+                        <div class="form-meta">
+                            <label><input type="checkbox" id="agreeTerms" required> I agree to the Terms &amp; Privacy
+                                Policy</label>
+                        </div>
+                        <button type="submit" class="submit-btn" id="registerSubmit">Create patient account</button>
+                    </form>
+
+                    <div class="divider">or</div>
+                    <p class="switch-line" id="switchLine">
+                        New to CareRank? <button type="button" id="switchToRegister">Create an account</button>
+                    </p>
+                </div>
+
+                <div class="success-box" id="successBox">
+                    <div class="success-icon">✓</div>
+                    <h2 id="successTitle">You're all set</h2>
+                    <p id="successText">Your account has been created. This is a prototype, so no real account was
+                        saved.</p>
+                    <button class="submit-btn" id="backToSite" style="max-width:220px; margin:0 auto;">Back to
+                        CareRank</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var currentRole = 'patient';
+        var currentMode = 'signin';
+        
+        // Dynamic backend detection
+        const API_BASE = window.location.origin.includes('http') ? window.location.origin : 'http://localhost:3000';
+        var isServerActive = false;
+
+        // Check health of backend server
+        async function checkBackend() {
+            try {
+                const res = await fetch(API_BASE + '/api/health', { method: 'GET', signal: AbortSignal.timeout(1500) });
+                if (res.ok) {
+                    isServerActive = true;
+                    console.log("CareRank Backend Server detected at " + API_BASE);
+                }
+            } catch (err) {
+                isServerActive = false;
+                console.warn("Backend server not running. Falling back to local emulation.");
+            }
+        }
+        checkBackend();
+
+        var roleButtons = document.querySelectorAll('#roleToggle button');
+        var modeButtons = document.querySelectorAll('#modeTabs button');
+        var signinForm = document.getElementById('signinForm');
+        var registerForm = document.getElementById('registerForm');
+        var formSub = document.getElementById('formSub');
+        var switchLine = document.getElementById('switchLine');
+        var licenseField = document.getElementById('f-reg-license');
+        var registerSubmit = document.getElementById('registerSubmit');
+        var successBox = document.getElementById('successBox');
+        var authForms = document.getElementById('authForms');
+        var successTitle = document.getElementById('successTitle');
+        var successText = document.getElementById('successText');
+
+        function updateCopy() {
+            if (currentMode === 'signin') {
+                signinForm.style.display = 'block';
+                registerForm.style.display = 'none';
+                formSub.textContent = currentRole === 'patient'
+                    ? 'Welcome back — sign in to book your next consultation.'
+                    : 'Welcome back — sign in to manage your practice.';
+                switchLine.innerHTML = 'New to CareRank? <button type="button" id="switchToRegister">Create an account</button>';
+            } else {
+                signinForm.style.display = 'none';
+                registerForm.style.display = 'block';
+                formSub.textContent = currentRole === 'patient'
+                    ? 'Create a patient account to start booking doctors by tier and price.'
+                    : 'Create a doctor account — you\'ll need your MDCN license to get verified.';
+                licenseField.style.display = currentRole === 'doctor' ? 'block' : 'none';
+                registerSubmit.textContent = currentRole === 'patient' ? 'Create patient account' : 'Create doctor account';
+                switchLine.innerHTML = 'Already have an account? <button type="button" id="switchToSignin">Sign in</button>';
+            }
+            attachSwitchHandler();
+        }
+
+        function attachSwitchHandler() {
+            var toReg = document.getElementById('switchToRegister');
+            var toSignin = document.getElementById('switchToSignin');
+            if (toReg) {
+                toReg.addEventListener('click', function () { setMode('register'); });
+            }
+            if (toSignin) {
+                toSignin.addEventListener('click', function () { setMode('signin'); });
+            }
+        }
+
+        function setMode(mode) {
+            currentMode = mode;
+            modeButtons.forEach(function (btn) {
+                btn.classList.toggle('active', btn.getAttribute('data-mode') === mode);
+            });
+            updateCopy();
+        }
+
+        roleButtons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                currentRole = btn.getAttribute('data-role');
+                roleButtons.forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                updateCopy();
+            });
+        });
+
+        modeButtons.forEach(function (btn) {
+            btn.addEventListener('click', function () { setMode(btn.getAttribute('data-mode')); });
+        });
+
+        function setError(fieldId, hasError) {
+            var field = document.getElementById(fieldId);
+            field.classList.toggle('error', hasError);
+        }
+
+        // Local storage helpers for mock DB when server is down
+        function getLocalUsers() {
+            const data = localStorage.getItem('carerank_users');
+            return data ? JSON.parse(data) : [];
+        }
+        function saveLocalUser(user) {
+            const users = getLocalUsers();
+            users.push(user);
+            localStorage.setItem('carerank_users', JSON.stringify(users));
+
+            if (user.role === 'doctor') {
+                const profiles = getLocalDoctorProfiles();
+                profiles.push({
+                    email: user.email,
+                    licenseNumber: user.licenseNumber || '',
+                    bio: '',
+                    medicalSchool: '',
+                    graduationYear: '',
+                    clinicAddress: '',
+                    licenseFileUploaded: false,
+                    licenseFileName: '',
+                    certificateFileUploaded: false,
+                    certificateFileName: '',
+                    isVerified: false,
+                    completionPercentage: user.licenseNumber ? 25 : 0
+                });
+                localStorage.setItem('carerank_doctor_profiles', JSON.stringify(profiles));
+            }
+        }
+        function getLocalDoctorProfiles() {
+            const data = localStorage.getItem('carerank_doctor_profiles');
+            return data ? JSON.parse(data) : [];
+        }
+
+        // SIGN IN
+        signinForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var email = document.getElementById('signinEmail').value.trim();
+            var password = document.getElementById('signinPassword').value;
+            var emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+            setError('f-signin-email', !emailValid);
+            setError('f-signin-password', password.length === 0);
+
+            if (!emailValid || password.length === 0) return;
+
+            await checkBackend();
+
+            if (isServerActive) {
+                try {
+                    const res = await fetch(API_BASE + '/api/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, password })
+                    });
+                    const data = await res.json();
+                    if (res.ok) {
+                        localStorage.setItem('carerank_currentUser', JSON.stringify(data.user));
+                        showSuccess('Signed in', 'Welcome back, ' + data.user.firstName + '. Redirecting to your dashboard...');
+                    } else {
+                        alert(data.error || 'Invalid credentials');
+                        setError('f-signin-email', true);
+                        setError('f-signin-password', true);
+                    }
+                } catch (err) {
+                    alert('Server connection error. Logging in locally.');
+                    loginLocally(email, password);
+                }
+            } else {
+                loginLocally(email, password);
+            }
+        });
+
+        function loginLocally(email, password) {
+            const users = getLocalUsers();
+            const user = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password);
+            if (user) {
+                localStorage.setItem('carerank_currentUser', JSON.stringify({
+                    email: user.email,
+                    firstName: user.firstName,
+                    lastName: user.lastName,
+                    role: user.role
+                }));
+                showSuccess('Signed in', 'Welcome back, ' + user.firstName + '. Redirecting to your dashboard (Local Mode)...');
+            } else {
+                alert('Invalid email or password. Note: If you registered while the server was running, please start the server or register again in Local Mode.');
+                setError('f-signin-email', true);
+                setError('f-signin-password', true);
+            }
+        }
+
+        // REGISTER
+        registerForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var first = document.getElementById('regFirst').value.trim();
+            var last = document.getElementById('regLast').value.trim();
+            var email = document.getElementById('regEmail').value.trim();
+            var phone = document.getElementById('regPhone').value.trim();
+            var license = document.getElementById('regLicense').value.trim();
+            var pass = document.getElementById('regPassword').value;
+            var confirm = document.getElementById('regConfirm').value;
+            var agree = document.getElementById('agreeTerms').checked;
+
+            var emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            var phoneValid = phone.replace(/\D/g, '').length >= 10;
+            var passValid = pass.length >= 8;
+            var confirmValid = pass === confirm && confirm.length > 0;
+            var licenseValid = currentRole === 'patient' || license.length > 0;
+
+            setError('f-reg-first', first.length === 0);
+            setError('f-reg-last', last.length === 0);
+            setError('f-reg-email', !emailValid);
+            setError('f-reg-phone', !phoneValid);
+            setError('f-reg-license', !licenseValid);
+            setError('f-reg-password', !passValid);
+            setError('f-reg-confirm', !confirmValid);
+
+            if (!agree) {
+                alert("You must agree to the Terms & Privacy Policy to register.");
+                return;
+            }
+
+            if (first && last && emailValid && phoneValid && licenseValid && passValid && confirmValid) {
+                await checkBackend();
+
+                if (isServerActive) {
+                    try {
+                        const res = await fetch(API_BASE + '/api/auth/register', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                email,
+                                firstName: first,
+                                lastName: last,
+                                phone,
+                                password: pass,
+                                role: currentRole,
+                                licenseNumber: license
+                            })
+                        });
+                        const data = await res.json();
+                        if (res.ok) {
+                            localStorage.setItem('carerank_currentUser', JSON.stringify(data.user));
+                            if (currentRole === 'doctor') {
+                                showSuccess('Account Created', 'Welcome, Dr. ' + last + '. Let\'s set up your profile and submit your documents for verification.');
+                            } else {
+                                showSuccess('Account Created', 'Welcome to CareRank, ' + first + '. Logged in successfully!');
+                            }
+                        } else {
+                            alert(data.error || 'Registration failed');
+                        }
+                    } catch (err) {
+                        alert('Server connection error. Registering locally.');
+                        registerLocally(first, last, email, phone, pass, license);
+                    }
+                } else {
+                    registerLocally(first, last, email, phone, pass, license);
+                }
+            }
+        });
+
+        function registerLocally(first, last, email, phone, pass, license) {
+            const users = getLocalUsers();
+            if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+                alert('Email address already registered.');
+                setError('f-reg-email', true);
+                return;
+            }
+
+            const newUser = {
+                email: email.toLowerCase(),
+                firstName: first,
+                lastName: last,
+                phone,
+                password: pass,
+                role: currentRole,
+                licenseNumber: license
+            };
+
+            saveLocalUser(newUser);
+            localStorage.setItem('carerank_currentUser', JSON.stringify({
+                email: newUser.email,
+                firstName: newUser.firstName,
+                lastName: newUser.lastName,
+                role: newUser.role
+            }));
+
+            if (currentRole === 'doctor') {
+                showSuccess('Account Created', 'Welcome, Dr. ' + last + ' (Local Mode). Let\'s fill in your details and credentials.');
+            } else {
+                showSuccess('Account Created', 'Welcome to CareRank, ' + first + ' (Local Mode). Logged in successfully!');
+            }
+        }
+
+        function showSuccess(title, text) {
+            successTitle.textContent = title;
+            successText.textContent = text;
+            authForms.style.display = 'none';
+            successBox.classList.add('show');
+            
+            // Customize back button for dashboard
+            var backBtn = document.getElementById('backToSite');
+            backBtn.textContent = 'Go to Dashboard';
+        }
+
+        // Redirect handler on success complete
+        document.getElementById('backToSite').addEventListener('click', function () {
+            const rawUser = localStorage.getItem('carerank_currentUser');
+            if (rawUser) {
+                const user = JSON.parse(rawUser);
+                if (user.role === 'doctor') {
+                    window.location.href = 'doctor-dashboard.html';
+                } else {
+                    window.location.href = 'patient-dashboard.html';
+                }
+            } else {
+                window.location.href = 'index.html';
+            }
+        });
+
+        document.getElementById('forgotLink').addEventListener('click', function (e) {
+            e.preventDefault();
+            alert('Password reset link would be sent to your email. (Prototype feature)');
+        });
+
+        updateCopy();
+    </script>
+
+</body>
+
+</html>
